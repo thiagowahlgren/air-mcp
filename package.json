@@ -1,0 +1,31 @@
+{
+  "name": "@binalyze/air-mcp",
+  "version": "1.6.0",
+  "description": "Binalyze AIR MCP Server",
+  "main": "build/index.js",
+  "bin": {
+    "air-mcp": "build/index.js"
+  },
+  "files": [
+    "build/",
+    "src/assets/"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\" && npm run copy-assets",
+    "dev": "nodemon --exec ts-node src/index.ts",
+    "copy-assets": "mkdir -p build/assets && cp -r src/assets/* build/assets/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^22.14.1",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.9.0",
+    "axios": "^1.8.4",
+    "dotenv": "^16.5.0",
+    "zod": "^3.24.2"
+  }
+}
